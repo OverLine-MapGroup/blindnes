@@ -1,0 +1,159 @@
+{
+  "input_path": "test_chart.pdf",
+  "output_path": "output.pdf",
+  "layout_mode": "OpenCVDetector",
+  "device": "cpu",
+  "pages_processed": 1,
+  "figures_found": 1,
+  "segments_total": 39,
+  "violations_detected": 1,
+  "violations_fixed": 0,
+  "compliance_score": 95.0,
+  "processing_time_ms": 34528,
+  "figures": [
+    {
+      "page": 1,
+      "bbox": [
+        0,
+        41,
+        841,
+        625
+      ],
+      "figure_source": "opencv",
+      "segments_found": 39,
+      "patterns_applied": [
+        "diagonal_stripes",
+        "checkerboard",
+        "crosshatch",
+        "vertical_lines",
+        "horizontal_lines"
+      ],
+      "contrast_before": 1.04,
+      "contrast_after": 1.28,
+      "violation_before": true,
+      "violation_after": true,
+      "segments": [
+        {
+          "color": "blue",
+          "pattern": "crosshatch",
+          "area_px": 110952,
+          "iou": 0.943
+        },
+        {
+          "color": "purple",
+          "pattern": "vertical_lines",
+          "area_px": 29489,
+          "iou": 0.862
+        },
+        {
+          "color": "purple",
+          "pattern": "vertical_lines",
+          "area_px": 21375,
+          "iou": 0.891
+        },
+        {
+          "color": "blue",
+          "pattern": "crosshatch",
+          "area_px": 14549,
+          "iou": 0.896
+        },
+        {
+          "color": "purple",
+          "pattern": "vertical_lines",
+          "area_px": 13334,
+          "iou": 1.0
+        },
+        {
+          "color": "yellow_orange",
+          "pattern": "horizontal_lines",
+          "area_px": 12122,
+          "iou": 0.997
+        },
+        {
+          "color": "blue",
+          "pattern": "crosshatch",
+          "area_px": 11324,
+          "iou": 0.924
+        },
+        {
+          "color": "purple",
+          "pattern": "vertical_lines",
+          "area_px": 10465,
+          "iou": 1.004
+        },
+        {
+          "color": "purple",
+          "pattern": "vertical_lines",
+          "area_px": 8751,
+          "iou": 1.004
+        },
+        {
+          "color": "blue",
+          "pattern": "crosshatch",
+          "area_px": 8682,
+          "iou": 0.973
+        },
+        {
+          "color": "red",
+          "pattern": "diagonal_stripes",
+          "area_px": 8591,
+          "iou": 1.005
+        },
+        {
+          "color": "red",
+          "pattern": "diagonal_stripes",
+          "area_px": 8580,
+          "iou": 0.934
+        },
+        {
+          "color": "red",
+          "pattern": "diagonal_stripes",
+          "area_px": 7749,
+          "iou": 1.004
+        },
+        {
+          "color": "purple",
+          "pattern": "vertical_lines",
+          "area_px": 7633,
+          "iou": 0.991
+        },
+        {
+          "color": "yellow_orange",
+          "pattern": "horizontal_lines",
+          "area_px": 7163,
+          "iou": 1.007
+        },
+        {
+          "color": "blue",
+          "pattern": "crosshatch",
+          "area_px": 5957,
+          "iou": 0.897
+        },
+        {
+          "color": "blue",
+          "pattern": "crosshatch",
+          "area_px": 5894,
+          "iou": 0.863
+        },
+        {
+          "color": "red",
+          "pattern": "diagonal_stripes",
+          "area_px": 4578,
+          "iou": 1.005
+        },
+        {
+          "color": "yellow_orange",
+          "pattern": "horizontal_lines",
+          "area_px": 3935,
+          "iou": 0.999
+        },
+        {
+          "color": "red",
+          "pattern": "diagonal_stripes",
+          "area_px": 3901,
+          "iou": 0.987
+        }
+      ]
+    }
+  ]
+}

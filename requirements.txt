@@ -1,0 +1,62 @@
+# BeyondColor v2 — Requirements
+# ─────────────────────────────────────────────────────────────
+# INSTALL ORDER MATTERS — follow the steps below exactly.
+# ─────────────────────────────────────────────────────────────
+
+# ── Step 1: Base deps (always required) ──────────────────────
+Pillow>=10.0.0
+numpy>=1.24.0
+opencv-python-headless>=4.8.0
+PyMuPDF>=1.23.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+pydantic>=2.0.0
+
+# ── Step 2: PyTorch ──────────────────────────────────────────
+# CPU only (works everywhere, slower):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#
+# CUDA 11.8:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+#
+# CUDA 12.1:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+# ── Step 3: SAM ──────────────────────────────────────────────
+# If CPU only → MobileSAM (40 MB, fast on CPU):
+#   pip install mobile-sam
+#   Download weights: https://github.com/ChaoningZhang/MobileSAM/raw/master/weights/mobile_sam.pt
+#   Save to: weights/mobile_sam.pt
+#
+# If GPU available → segment-anything (SAM):
+#   pip install segment-anything
+#   Download vit_b (375 MB): https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
+#   Save to: weights/sam_vit_b_01ec64.pth
+
+# ── Step 4 (optional): PubLayNet layout detection ────────────
+# For accurate figure detection in PDFs (replaces OpenCV fallback).
+# Requires Detectron2 — install for your CUDA version:
+#   CPU:
+#     pip install 'git+https://github.com/facebookresearch/detectron2.git'
+#   CUDA 11.8 prebuilt:
+#     pip install detectron2 -f https://dl.fbaipublicfiles.com/detectron2/wheels/cu118/torch2.0/index.html
+#
+# Then:
+#   pip install layoutparser[layoutmodels]
+#
+# Without Detectron2, the pipeline uses OpenCV contour detection (good enough for MVP).
+
+# ── Environment variables ─────────────────────────────────────
+# BEYONDCOLOR_LAYOUT_MODE=auto       # 'publaynet' | 'opencv' | 'auto'
+# MOBILE_SAM_CHECKPOINT=weights/mobile_sam.pt
+# SAM_VIT_B_CHECKPOINT=weights/sam_vit_b_01ec64.pth
+
+# ── Quick start ───────────────────────────────────────────────
+# 1. pip install Pillow numpy opencv-python-headless PyMuPDF fastapi uvicorn python-multipart
+# 2. pip install torch --index-url https://download.pytorch.org/whl/cpu
+# 3. pip install mobile-sam
+# 4. Download weights/mobile_sam.pt  (link above)
+# 5. python pipeline.py input.pdf output.pdf
+#    OR
+# 6. uvicorn api_integration:app --port 8001
